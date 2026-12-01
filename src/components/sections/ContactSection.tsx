@@ -13,8 +13,13 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
 import { profileData } from "../../data/index";
+import type { ContactSectionProps } from "../../types/portfolio";
 
-function ContactSection({ theme, showToast, handleDownloadResume }: any) {
+function ContactSection({
+  theme,
+  showToast,
+  handleDownloadResume,
+}: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     name: "",

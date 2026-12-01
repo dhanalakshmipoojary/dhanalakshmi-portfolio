@@ -1,6 +1,7 @@
 import { EXPERIENCE } from "../../data/index";
+import type { ReusableProps } from "../../types/portfolio";
 
-function ExperienceSection(props: any) {
+function ExperienceSection(props: ReusableProps) {
   const { theme } = props || {};
   return (
     <section

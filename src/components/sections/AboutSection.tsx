@@ -1,7 +1,7 @@
 import { Briefcase, Sparkles, GraduationCap, Award } from "lucide-react";
-import type {AboutProps} from '../../types/portfolio';
+import type { ReusableProps } from "../../types/portfolio";
 
-function AboutSection({theme}:AboutProps) {
+function AboutSection({ theme }: ReusableProps) {
   return (
     <section id="about" className="py-16 sm:py-20 border-t border-zinc-800/50">
       <div className="mb-10">
