@@ -1,8 +1,9 @@
 import { Code2, Layers, Globe, Terminal, ShieldCheck, Cpu } from "lucide-react";
 import type { SkillIconName } from "../../types/portfolio";
 import { SKILL_CATEGORIES } from "../../data/index";
+import type { ReusableProps } from "../../types/portfolio";
 
-const SkillsSection = (props:any) => {
+const SkillsSection = (props: ReusableProps) => {
   const { theme } = props || {};
   const SKILL_ICON_MAP: Record<SkillIconName, React.ReactNode> = {
     code: <Code2 className="w-5 h-5 text-sky-400" />,

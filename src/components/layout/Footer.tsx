@@ -1,4 +1,6 @@
-function Footer(props: any) {
+import type { FooterProps } from "../../types/portfolio";
+
+function Footer(props: FooterProps) {
   const { scrollToSection } = props || {};
   return (
     <footer className="border-t border-zinc-800/60 py-8">

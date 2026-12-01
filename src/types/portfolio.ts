@@ -1,3 +1,15 @@
+import type { Dispatch, SetStateAction } from "react";
+
+export interface NavbarProps {
+  handleDownloadResume: () => void;
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: Dispatch<SetStateAction<boolean>>;
+  darkMode: boolean;
+  toggleTheme: () => void;
+  theme: ThemeTokens;
+  scrollToSection: (id: string) => void;
+  activeSection: string;
+}
 // --- TYPES & INTERFACES ---
 export interface ThemeTokens {
   bg: string;
@@ -14,7 +26,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Enterprise Portals' | 'Performance & Design Systems';
+  category: "Enterprise Portals" | "Performance & Design Systems";
   featured: boolean;
   role: string;
   duration: string;
@@ -24,15 +36,17 @@ export interface Project {
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
-  mockupType:
-    | 'gblack-admin'
-    | 'gblack-partner'
-    | 'john-deere'
-    | 'markys-rex'
-    | 'igoalzero';
+  imageUrl?: string;
+  browserLabel?: string;
 }
 
-export type SkillIconName = 'code' | 'layers' | 'globe' | 'shield' | 'terminal' | 'cpu';
+export type SkillIconName =
+  | "code"
+  | "layers"
+  | "globe"
+  | "shield"
+  | "terminal"
+  | "cpu";
 
 export interface SkillCategory {
   title: string;
@@ -53,28 +67,50 @@ export interface ExperienceItem {
 }
 
 export interface NavbarProps {
-    handleDownloadResume: any;
-    mobileMenuOpen:boolean;
-    setMobileMenuOpen:any;
-    darkMode:boolean; 
-    toggleTheme:()=>void; 
-    theme:ThemeTokens;
-    scrollToSection: any;
-    activeSection:any;
+  handleDownloadResume: () => void;
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: Dispatch<SetStateAction<boolean>>;
+  darkMode: boolean;
+  toggleTheme: () => void;
+  theme: ThemeTokens;
+  scrollToSection: (id: string) => void;
+  activeSection: string;
 }
 
 export interface NavLinks {
-    id: string;
-    label: string;
+  id: string;
+  label: string;
 }
 
-export interface commonProps{
-  theme:ThemeTokens;
-  scrollToSection:any;
-  handleDownloadResume:any;
+export interface FooterProps {
+  scrollToSection: (id: string) => void;
 }
 
-export interface AboutProps{
-  theme:ThemeTokens;
+export interface HeroSectionProps {
+  theme: ThemeTokens;
+  scrollToSection: (id: string) => void;
+  handleDownloadResume: () => void;
 }
 
+export interface ReusableProps {
+  theme: ThemeTokens;
+}
+
+export interface ContactSectionProps {
+  theme: ThemeTokens;
+  showToast: (msg: string) => void;
+  handleDownloadResume: () => void;
+}
+
+export interface ProjectsSectionProps {
+  theme: ThemeTokens;
+  setSelectedProject: Dispatch<SetStateAction<Project | null>>;
+  darkMode: boolean;
+}
+
+export interface SelectedProjectProps {
+  theme: ThemeTokens;
+  selectedProject: Project | null;
+  setSelectedProject: Dispatch<SetStateAction<Project | null>>;
+  darkMode: boolean;
+}
