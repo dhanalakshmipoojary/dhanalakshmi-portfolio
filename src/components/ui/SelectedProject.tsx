@@ -1,17 +1,57 @@
-import { Layers, CheckCircle2, X, ExternalLink } from "lucide-react";
+import React, { useEffect } from "react";
+import {
+  Layers,
+  CheckCircle2,
+  X,
+  ExternalLink,
+  AlertCircle,
+} from "lucide-react";
 import { GithubIcon } from "../../assets/BrandIcons";
 import type { SelectedProjectProps } from "../../types/portfolio";
+
 function SelectedProject(props: SelectedProjectProps) {
   const { theme, selectedProject, setSelectedProject, darkMode } = props || {};
+  const closeModalButtonRef = React.useRef<HTMLButtonElement | null>(null);
+  const lastFocusedElementRef = React.useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    lastFocusedElementRef.current =
+      document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+
+    const timer = window.setTimeout(() => {
+      closeModalButtonRef.current?.focus();
+    }, 10);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+      lastFocusedElementRef.current?.focus?.();
+    };
+  }, [selectedProject]);
+
   return (
     <>
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className={`w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 sm:p-8 shadow-2xl ${
+            className={`w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 sm:p-8 shadow-2xl transform transition-all duration-200 scale-100 opacity-100 ${
               darkMode
                 ? "bg-[#18181B] border-zinc-700 text-zinc-50"
                 : "bg-white border-slate-200 text-slate-900"
@@ -23,7 +63,10 @@ function SelectedProject(props: SelectedProjectProps) {
                 <span className="text-xs font-mono text-sky-400 uppercase tracking-wider">
                   Architecture & Technical Deep-Dive
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold mt-1">
+                <h3
+                  id="case-study-modal-title"
+                  className="text-xl sm:text-2xl font-bold mt-1"
+                >
                   {selectedProject.title}
                 </h3>
                 <p className="text-xs font-mono text-emerald-400 mt-0.5">
@@ -31,9 +74,10 @@ function SelectedProject(props: SelectedProjectProps) {
                 </p>
               </div>
               <button
+                ref={closeModalButtonRef}
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
-                className={`p-2 rounded-lg border ${theme.subtleBg} hover:border-sky-400`}
+                className={`p-2 rounded-lg border ${theme.subtleBg} hover:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -47,6 +91,23 @@ function SelectedProject(props: SelectedProjectProps) {
                 <p className={`text-sm leading-relaxed ${theme.mutedText}`}>
                   {selectedProject.description}
                 </p>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-2">
+                  Engineering Challenges Solved
+                </h4>
+                <ul className="space-y-2">
+                  {selectedProject.challenges.map((challenge, idx) => (
+                    <li
+                      key={idx}
+                      className={`p-3 rounded-xl border text-xs sm:text-sm leading-relaxed flex items-start gap-2.5 ${theme.subtleBg}`}
+                    >
+                      <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{challenge}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div>

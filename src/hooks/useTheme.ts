@@ -20,13 +20,13 @@ export function useTheme(defaultDark: boolean = true) {
         ? "bg-[#09090B] text-[#FAFAFA]"
         : "bg-slate-50 text-slate-900",
       navBg: darkMode
-        ? "bg-[#09090B]/80 border-[#27272A]/80"
+        ? "bg-[#09090B]/85 border-[#27272A]/80"
         : "bg-white/85 border-slate-200/90",
       card: darkMode
-        ? "bg-[#18181B] border-[#27272A] hover:border-zinc-700"
-        : "bg-white border-slate-200 hover:border-slate-300 shadow-sm",
+        ? "bg-[#18181B]/95 border-[#27272A] hover:border-sky-500/40 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sky-500/5"
+        : "bg-white border-slate-200 hover:border-sky-400/50 hover:-translate-y-0.5 shadow-sm hover:shadow-md",
       cardStatic: darkMode
-        ? "bg-[#18181B] border-[#27272A]"
+        ? "bg-[#18181B]/95 border-[#27272A]"
         : "bg-white border-slate-200 shadow-sm",
       mutedText: darkMode ? "text-[#A1A1AA]" : "text-slate-600",
       subtleBg: darkMode

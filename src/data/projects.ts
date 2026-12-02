@@ -11,16 +11,20 @@ export const PROJECTS: Project[] = [
     role: "Senior Software Engineer • Robosoft Technologies",
     duration: "Feb 2026 – Present",
     description:
-      "Enterprise mobility administration portal built with React.js, TypeScript, Tailwind CSS, and REST APIs handling ~100 trips/day across Live Trips (Map View & Table View), Scheduled/Past Trips, Pilot & Vehicle Management, Audit Management, Messages & Broadcast, and Issues & Escalation.",
+      "Enterprise mobility administration portal built with React.js, TypeScript, Tailwind CSS, and REST APIs supporting daily dispatch operations across Live Trips (Map View & Table View), Scheduled/Past Trips, Pilot & Vehicle Management, Audit Management, Messages & Broadcast, and Issues & Escalation.",
     highlights: [
       "Built Live Trips Map & Table Views with status tabs (All Live, En Route, In Trip, Unreachable, Delayed, Route Deviation) and multi-criteria filtering (City, Ride Status, Pickup/Drop, Vehicle Category/Make/Type, Operational Risk, Trip Type, Partners, VIP).",
       "Integrated Google Maps for live pilot/vehicle location tracking, Razorpay for payments, Twilio for communications, WebSockets, and Firebase FCM for real-time notifications.",
       "Contributed to shared component libraries and optimized data-fetching patterns, cutting initial page load times by 35%.",
     ],
+    challenges: [
+      "Synchronizing high-frequency live location and trip status updates across map markers and filtered table views without triggering unnecessary re-renders.",
+      "Maintaining consistent UI behavior and validation rules across multiple operational workflows and user roles.",
+    ],
     architectureNotes: [
       "Used Cursor and GitHub Copilot for code analysis, refactoring, code reviews, and automated unit-test generation.",
-      "Combined WebSockets, Firebase FCM, and TanStack Query to synchronize live trip updates, escalations, and notifications without UI lag.",
-      "Structured shared UI primitives and memoized selectors/components to keep high-filter operational views fast.",
+      "Combined WebSockets, Firebase FCM, and TanStack Query to synchronize live trip updates, escalations, and notifications smoothly.",
+      "Structured shared UI primitives and memoized selectors/components to keep multi-filter operational views responsive.",
     ],
     techStack: [
       "React.js",
@@ -51,6 +55,10 @@ export const PROJECTS: Project[] = [
       "Built Partner Overview dashboard with KPI cards (Active Rides, Scheduled Today, Available Credit limit tracking, Trips This Month) and live trip cards with real-time Track and Share Trip actions.",
       "Delivered end-to-end Book a Trip, Live/Scheduled/History views, VIP List, Payments (Razorpay), Users, Issues, and Concierge modules with dynamic search and validation.",
       "Leveraged shared UI components and streamlined data fetching to achieve a 35% reduction in initial page load time.",
+    ],
+    challenges: [
+      "Designing clear self-service booking, credit visibility, and live ride tracking workflows for corporate partner users across desktop and mobile viewports.",
+      "Sharing UI primitives between Admin and Partner portals while preserving distinct partner branding and permissions.",
     ],
     architectureNotes: [
       "Shared reusable UI components across Admin and Partner portals to maintain consistent styling, validation, and accessibility.",
@@ -85,6 +93,10 @@ export const PROJECTS: Project[] = [
       "Implemented and led WebdriverIO automation testing integrated with GitHub Actions to strengthen test coverage and release reliability.",
       "Collaborated directly with global clients for requirement discussions, technical walkthroughs, and Agile sprint planning.",
     ],
+    challenges: [
+      "Resolving complex multi-select dropdown state synchronization and preserving user filter/navigation state across Next.js route transitions.",
+      "Establishing reliable automated E2E regression checks within CI/CD pipelines for frequent global releases.",
+    ],
     architectureNotes: [
       "Fixed multi-select dropdown state synchronization and route/navigation state retention across Next.js views.",
       "Integrated WebdriverIO E2E suites into GitHub Actions CI/CD pipelines to catch regressions before deployment.",
@@ -116,6 +128,9 @@ export const PROJECTS: Project[] = [
       "Integrated REST APIs to support dynamic data-driven workflows and content publishing automation.",
       "Improved Core Web Vitals, accessibility, and visual consistency across core product screens.",
     ],
+    challenges: [
+      "Structuring modular React components capable of handling dynamic publishing automation states while improving Lighthouse and Core Web Vitals scores.",
+    ],
     architectureNotes: [
       "Decoupled data-driven publishing workflows into reusable UI modules backed by clean state and API layers.",
       "Audited Lighthouse & Core Web Vitals metrics to refine rendering and layout stability.",
@@ -144,6 +159,9 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Engineered a configurable design system supporting dynamic theming and consistent UI components across SaaS modules.",
       "Coordinated sprint planning, effort estimation, and timeline management with cross-functional managers and stakeholders.",
+    ],
+    challenges: [
+      "Creating a flexible, configurable component library that supports distinct module themes without duplicating CSS or component logic.",
     ],
     architectureNotes: [
       "Designed themeable component tokens and modular UI blocks adaptable across multiple enterprise modules.",

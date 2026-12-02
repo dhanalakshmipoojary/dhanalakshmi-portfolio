@@ -10,7 +10,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Mangaluru / India",
     achievements: [
       "Developed enterprise web applications for the GBlack mobility platform using React.js, TypeScript, Tailwind CSS, and REST APIs across Admin and Partner portals.",
-      "Built end-to-end trip management, ticketing, issue escalation, guest/pilot workflows, and notification systems handling ~100 trips/day with dynamic search, filters, and validation.",
+      "Built end-to-end trip management, ticketing, issue escalation, guest/pilot workflows, and notification systems with dynamic search, filters, and validation.",
       "Implemented key enterprise integrations including Google Maps for live tracking, Razorpay for payments, Twilio for communication, WebSockets, and Firebase FCM for push notifications.",
       "Contributed to shared component libraries and optimized data-fetching patterns, cutting initial page load times by 35%.",
       "Leveraged Cursor and GitHub Copilot for code analysis, refactoring, code reviews, and automated unit-test generation.",

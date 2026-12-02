@@ -10,10 +10,13 @@ import {
   Send,
   MapPin,
   Phone,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
 import { profileData } from "../../data/index";
 import type { ContactSectionProps } from "../../types/portfolio";
+import Reveal from "../ui/Reveal";
 
 function ContactSection({
   theme,
@@ -29,50 +32,115 @@ function ContactSection({
   });
   const [formError, setFormError] = useState<string | null>(null);
   const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+  const {
+    emailAddress,
+    phoneNumber,
+    locationText,
+    linkedinUrl,
+    githubUrl,
+    web3FormsKey,
+  } = profileData || {};
 
   // Copy email handler
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(profileData.emailAddress);
+    navigator.clipboard?.writeText(emailAddress);
     setCopiedEmail(true);
     showToast("Email copied: dhanalakshmi6121998@gmail.com");
     setTimeout(() => setCopiedEmail(false), 2500);
   };
-  // Contact form submit
-  const handleContactSubmit = (e: React.FormEvent) => {
+
+  // Working Contact Form Submit with Validation & Error Handling
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (
-      !formData.name.trim() ||
-      !formData.email.trim() ||
-      !formData.message.trim()
-    ) {
-      setFormError("Please fill in your name, email address, and message.");
+    setFormError(null);
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      setFormError("Please enter your full name (at least 2 characters).");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setFormError("Please enter a valid email address.");
       return;
     }
-    setFormError(null);
-    setFormSubmitted(true);
-    showToast("Message sent! Thank you for reaching out.");
+    if (!trimmedMessage || trimmedMessage.length < 10) {
+      setFormError("Please enter a message (at least 10 characters).");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      if (web3FormsKey) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: trimmedName,
+            email: trimmedEmail,
+            subject:
+              formData.subject.trim() ||
+              `Portfolio Inquiry from ${trimmedName}`,
+            message: trimmedMessage,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(
+            data.message || "Submission failed. Please try again.",
+          );
+        }
+        setFormSubmitted(true);
+        showToast("Message sent! Thank you for reaching out.");
+      } else {
+        // Direct email client fallback when no API key is configured
+        const subject = encodeURIComponent(
+          formData.subject.trim() || `Portfolio Inquiry from ${trimmedName}`,
+        );
+        const body = encodeURIComponent(
+          `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
+        );
+        window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+        setFormSubmitted(true);
+        showToast("Opening your email client to send the message...");
+      }
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : "Could not send your message right now. Please email directly.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return (
     <section
       id="contact"
       className="py-16 sm:py-24 border-t border-zinc-800/50"
     >
-      <div className="mb-10">
-        <span className="text-xs font-mono uppercase tracking-widest text-sky-400">
-          05 // Get In Touch
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
-          Let’s Build Something Scalable Together
-        </h2>
-      </div>
+      <Reveal>
+        <div className="mb-10">
+          <span className="text-xs font-mono uppercase tracking-widest text-sky-400">
+            05 // Get In Touch
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+            Let’s Build Something Scalable Together
+          </h2>
+        </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Direct Contact & Social Cards */}
-        <div className="lg:col-span-5 space-y-4">
+        <Reveal delay={80} className="lg:col-span-5 space-y-4">
           <p
             className={`text-sm sm:text-base leading-relaxed ${theme.mutedText}`}
           >
@@ -92,7 +160,7 @@ function ContactSection({
               <div className="truncate">
                 <div className="text-xs font-mono text-zinc-400">EMAIL</div>
                 <div className="text-sm font-medium truncate">
-                  {profileData.emailAddress}
+                  {emailAddress}
                 </div>
               </div>
             </div>
@@ -129,7 +197,7 @@ function ContactSection({
               <div className="min-w-0">
                 <div className="text-[10px] font-mono text-zinc-400">PHONE</div>
                 <div className="text-xs sm:text-sm font-mono font-medium truncate">
-                  {profileData.phoneNumber}
+                  {phoneNumber}
                 </div>
               </div>
             </div>
@@ -145,7 +213,7 @@ function ContactSection({
                   LOCATION
                 </div>
                 <div className="text-xs sm:text-sm font-medium truncate">
-                  {profileData.locationText}
+                  {locationText}
                 </div>
               </div>
             </div>
@@ -154,7 +222,7 @@ function ContactSection({
           {/* LinkedIn & GitHub Cards */}
           <div className="grid grid-cols-2 gap-3">
             <a
-              href={profileData.linkedinUrl}
+              href={linkedinUrl}
               target="_blank"
               rel="noreferrer"
               className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${theme.card}`}
@@ -167,7 +235,7 @@ function ContactSection({
             </a>
 
             <a
-              href={profileData.githubUrl}
+              href={githubUrl}
               target="_blank"
               rel="noreferrer"
               className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${theme.card}`}
@@ -191,7 +259,7 @@ function ContactSection({
               </div>
               <div className="text-left">
                 <div className="text-sm font-bold">
-                  Download Resume (6+ Yrs)
+                  Download Resume (6.7+ Yrs)
                 </div>
                 <div className="text-xs font-mono text-zinc-400">
                   Dhanalakshmi_6+_Resume.pdf
@@ -200,10 +268,11 @@ function ContactSection({
             </div>
             <ArrowUpRight className="w-5 h-5 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
-        </div>
+        </Reveal>
 
         {/* Right Interactive Contact Form */}
-        <div
+        <Reveal
+          delay={160}
           className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${theme.cardStatic}`}
         >
           {formSubmitted ? (
@@ -300,21 +369,35 @@ function ContactSection({
               </div>
 
               {formError && (
-                <p className="text-xs font-mono text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg">
-                  {formError}
+                <p
+                  role="alert"
+                  className="flex items-center gap-2 text-xs font-mono text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{formError}</span>
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 transition-all shadow-lg shadow-sky-500/20"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-sky-500/20"
               >
-                <Send className="w-4 h-4" />
-                Send Message
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send Message
+                  </>
+                )}
               </button>
             </form>
           )}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
