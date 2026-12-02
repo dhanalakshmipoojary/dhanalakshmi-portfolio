@@ -9,6 +9,7 @@ export interface NavbarProps {
   theme: ThemeTokens;
   scrollToSection: (id: string) => void;
   activeSection: string;
+  scrollProgress: number;
 }
 // --- TYPES & INTERFACES ---
 export interface ThemeTokens {
@@ -32,6 +33,7 @@ export interface Project {
   duration: string;
   description: string;
   highlights: string[];
+  challenges: string[];
   architectureNotes: string[];
   techStack: string[];
   githubUrl?: string;
@@ -52,6 +54,7 @@ export interface SkillCategory {
   title: string;
   iconName: SkillIconName;
   accentColor: string;
+  featured?: boolean;
   skills: string[];
 }
 
@@ -90,6 +93,8 @@ export interface HeroSectionProps {
   theme: ThemeTokens;
   scrollToSection: (id: string) => void;
   handleDownloadResume: () => void;
+  heroMounted: boolean;
+  darkMode: boolean;
 }
 
 export interface ReusableProps {
@@ -112,5 +117,10 @@ export interface SelectedProjectProps {
   theme: ThemeTokens;
   selectedProject: Project | null;
   setSelectedProject: Dispatch<SetStateAction<Project | null>>;
+  darkMode: boolean;
+}
+
+export interface SkillSectionProps {
+  theme: ThemeTokens;
   darkMode: boolean;
 }

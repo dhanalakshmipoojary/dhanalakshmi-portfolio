@@ -7,17 +7,22 @@ export function useActiveSection(
   offset: number = 140
 ) {
   const [activeSection, setActiveSection] = useState<string>(sectionIds[0] || 'home');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + offset;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+      );
 
+      const scrollPosition = scrollTop + offset;
       for (const sectionId of sectionIds) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
             setActiveSection(sectionId);
             break;
@@ -26,9 +31,7 @@ export function useActiveSection(
       }
     };
 
-    // Run once on mount in case the page loads scrolled down
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sectionIds, offset]);
@@ -40,5 +43,5 @@ export function useActiveSection(
     }
   }, []);
 
-  return { activeSection, scrollToSection };
+  return { activeSection, scrollProgress, scrollToSection };
 }

@@ -19,12 +19,18 @@ const Navbar = (props: NavbarProps) => {
     theme,
     scrollToSection,
     activeSection,
+    scrollProgress
   } = props || {};
 
   return (
     <header
       className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors ${theme.navBg}`}
     >
+      {/* Subtle Scroll Progress Indicator */}
+      <div
+        style={{ width: `${scrollProgress}%` }}
+        className="h-[2px] bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 transition-[width] duration-150 ease-out"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <button

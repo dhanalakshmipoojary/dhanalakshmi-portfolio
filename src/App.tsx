@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { Project } from "./types/portfolio";
+import { profileData } from "./data/index";
 import Navbar from "./components/layout/Navbar";
 import SkillsSection from "./components/sections/SkillsSection";
 import { useTheme } from "./hooks/useTheme";
@@ -12,14 +13,19 @@ import ExperienceSection from "./components/sections/ExperienceSection";
 import ContactSection from "./components/sections/ContactSection";
 import Footer from "./components/layout/Footer";
 import SelectedProject from "./components/ui/SelectedProject";
+import MousePointerEffect from "./components/ui/MousePointerEffect";
 
 // --- MAIN APPLICATION ---
 export function App() {
   const { darkMode, toggleTheme, theme } = useTheme(true);
-  const { activeSection, scrollToSection } = useActiveSection();
+  const { activeSection, scrollProgress, scrollToSection } = useActiveSection();
+
+  const [heroMounted, setHeroMounted] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+
+  const { resumePdfPath } = profileData;
 
   // Trigger transient toast notification
   const showToast = (msg: string) => {
@@ -29,15 +35,45 @@ export function App() {
     }, 3500);
   };
 
-  // Download Resume handler
-  const handleDownloadResume = () => {
-    showToast("Downloading Dhanalakshmi_6+_Resume.pdf...");
+  // Trigger Hero entrance animation on mount
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setHeroMounted(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  // Actual PDF Resume Download Handler
+  const handleDownloadResume = async () => {
+    try {
+      const response = await fetch(resumePdfPath, { method: "HEAD" });
+      const contentType = response.headers.get("content-type") || "";
+      if (!response.ok || contentType.includes("text/html")) {
+        showToast(
+          "Place Dhanalakshmi_6+_Resume.pdf in public/resume/ to enable PDF download.",
+        );
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = resumePdfPath;
+      link.download = "Dhanalakshmi_Poojary_Resume.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Downloading Dhanalakshmi_Poojary_Resume.pdf...");
+    } catch {
+      showToast(
+        "Unable to download resume. Please verify public/resume/Dhanalakshmi_6+_Resume.pdf.",
+      );
+    }
   };
 
   return (
     <div
       className={`min-h-screen transition-colors duration-300 font-sans antialiased ${theme.bg}`}
     >
+      {/* Mouse Pointer Ambient Glow & Trailing Ring */}
+      <MousePointerEffect darkMode={darkMode} />
+
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 text-zinc-50 border border-sky-500/40 shadow-2xl shadow-sky-500/10 animate-bounce">
@@ -56,21 +92,24 @@ export function App() {
         toggleTheme={toggleTheme}
         activeSection={activeSection}
         scrollToSection={scrollToSection}
+        scrollProgress={scrollProgress}
       />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* 2. HERO / INTRODUCTION SECTION */}
+        {/* 2. HERO / INTRODUCTION SECTION (TWO-COLUMN LAYOUT WITH PROFILE PHOTO) */}
         <HeroSection
           theme={theme}
           scrollToSection={scrollToSection}
           handleDownloadResume={handleDownloadResume}
+          heroMounted={heroMounted}
+          darkMode={darkMode}
         />
 
         {/* 3. ABOUT ME (BENTO GRID LAYOUT) */}
         <AboutSection theme={theme} />
 
         {/* 4. TECHNICAL SKILLS (3x2 GRID) */}
-        <SkillsSection theme={theme} />
+        <SkillsSection theme={theme} darkMode={darkMode} />
 
         {/* 5. PROJECTS / CASE STUDIES (MOST PROMINENT SECTION) */}
         <ProjectsSection
@@ -93,7 +132,7 @@ export function App() {
       {/* FOOTER */}
       <Footer scrollToSection={scrollToSection} />
 
-      {/* ARCHITECTURE & CASE STUDY MODAL */}
+      {/* ACCESSIBLE ARCHITECTURE & CASE STUDY MODAL */}
       <SelectedProject
         theme={theme}
         darkMode={darkMode}

@@ -1,18 +1,25 @@
+import { useState } from "react";
+
 const ProjectScreenshot: React.FC<{
   imageUrl: string;
   browserLabel?: string;
   title: string;
   darkMode: boolean;
 }> = ({ imageUrl, browserLabel, title, darkMode }) => {
+  const [imgFailed, setImgFailed] = useState(false);
   const frameBg = darkMode
-    ? "bg-zinc-950 border-zinc-800"
-    : "bg-slate-100 border-slate-200";
+    ? "bg-zinc-950 border-zinc-800 group-hover:border-sky-500/40"
+    : "bg-slate-100 border-slate-200 group-hover:border-sky-400/50";
   const topBarBg = darkMode
     ? "bg-zinc-900 border-zinc-800"
     : "bg-white border-slate-200";
 
+  if (imgFailed) return null;
+
   return (
-    <div className={`rounded-xl border overflow-hidden shadow-2xl ${frameBg}`}>
+    <div
+      className={`group rounded-xl border overflow-hidden shadow-xl transition-all duration-300 ${frameBg}`}
+    >
       {/* Browser Top Bar */}
       <div
         className={`px-3.5 py-2 border-b flex items-center justify-between ${topBarBg}`}
@@ -37,12 +44,14 @@ const ProjectScreenshot: React.FC<{
       </div>
 
       {/* Actual Screenshot Image */}
-      <div className="bg-zinc-950 overflow-hidden">
+      <div className="bg-zinc-950 overflow-hidden aspect-[16/10]">
         <img
           src={imageUrl}
-          alt={`${title} Screenshot`}
+          alt={`${title} interface preview`}
           loading="lazy"
-          className="w-full h-auto object-cover object-top block"
+          decoding="async"
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover object-top block transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
     </div>
