@@ -3,14 +3,12 @@ import {
   Mail,
   Download,
   ExternalLink,
-  CheckCircle2,
   ArrowUpRight,
   Copy,
   Check,
   Send,
   MapPin,
   Phone,
-  Loader2,
   AlertCircle,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
@@ -18,7 +16,7 @@ import { profileData } from "../../data/index";
 import type { ContactSectionProps } from "../../types/portfolio";
 import Reveal from "../ui/Reveal";
 
-function ContactSection({
+ function ContactSection({
   theme,
   showToast,
   handleDownloadResume,
@@ -31,8 +29,6 @@ function ContactSection({
     message: "",
   });
   const [formError, setFormError] = useState<string | null>(null);
-  const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const {
     emailAddress,
@@ -40,19 +36,32 @@ function ContactSection({
     locationText,
     linkedinUrl,
     githubUrl,
-    web3FormsKey,
   } = profileData || {};
 
   // Copy email handler
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(emailAddress);
     setCopiedEmail(true);
-    showToast("Email copied: dhanalakshmi6121998@gmail.com");
-    setTimeout(() => setCopiedEmail(false), 2500);
+    showToast(`Email copied: ${emailAddress}`);
+    window.setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  // Working Contact Form Submit with Validation & Error Handling
-  const handleContactSubmit = async (e: React.FormEvent) => {
+  // Build formatted subject & body for email links
+  const buildEmailParams = () => {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    const subject =
+      formData.subject.trim() ||
+      `Portfolio Inquiry from ${trimmedName || "Visitor"}`;
+    const body = `Hi Dhanalakshmi,\n\n${trimmedMessage}\n\n---\nFrom: ${trimmedName}\nReply-to: ${trimmedEmail}`;
+
+    return { subject, body };
+  };
+
+  // Validate fields & open default email app with pre-filled email
+  const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -73,55 +82,18 @@ function ContactSection({
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      if (web3FormsKey) {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            name: trimmedName,
-            email: trimmedEmail,
-            subject:
-              formData.subject.trim() ||
-              `Portfolio Inquiry from ${trimmedName}`,
-            message: trimmedMessage,
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-          throw new Error(
-            data.message || "Submission failed. Please try again.",
-          );
-        }
-        setFormSubmitted(true);
-        showToast("Message sent! Thank you for reaching out.");
-      } else {
-        // Direct email client fallback when no API key is configured
-        const subject = encodeURIComponent(
-          formData.subject.trim() || `Portfolio Inquiry from ${trimmedName}`,
-        );
-        const body = encodeURIComponent(
-          `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
-        );
-        window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-        setFormSubmitted(true);
-        showToast("Opening your email client to send the message...");
-      }
-    } catch (err) {
-      setFormError(
-        err instanceof Error
-          ? err.message
-          : "Could not send your message right now. Please email directly.",
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+    const { subject, body } = buildEmailParams();
+    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    showToast("Opening your email app with your pre-filled message...");
   };
+
+  const { subject: gmailSubject, body: gmailBody } = buildEmailParams();
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    emailAddress
+  )}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
+
   return (
     <section
       id="contact"
@@ -165,6 +137,7 @@ function ContactSection({
               </div>
             </div>
             <button
+              type="button"
               onClick={handleCopyEmail}
               className={`ml-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors shrink-0 ${
                 copiedEmail
@@ -250,6 +223,7 @@ function ContactSection({
 
           {/* Resume Download Card */}
           <button
+            type="button"
             onClick={handleDownloadResume}
             className="w-full p-4 rounded-2xl bg-gradient-to-r from-sky-400/15 to-emerald-400/15 border border-sky-400/30 hover:border-sky-400 flex items-center justify-between transition-all group"
           >
@@ -270,136 +244,123 @@ function ContactSection({
           </button>
         </Reveal>
 
-        {/* Right Interactive Contact Form */}
+        {/* Right Interactive Email Form */}
         <Reveal
           delay={160}
           className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${theme.cardStatic}`}
         >
-          {formSubmitted ? (
-            <div className="py-12 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold">Message Received!</h3>
-              <p className={`text-sm max-w-md mx-auto ${theme.mutedText}`}>
-                Thank you for reaching out,{" "}
-                <span className="font-semibold">{formData.name}</span>. I’ll
-                review your message and get back to you promptly.
-              </p>
-              <button
-                onClick={() => {
-                  setFormSubmitted(false);
-                  setFormData({
-                    name: "",
-                    email: "",
-                    subject: "",
-                    message: "",
-                  });
-                }}
-                className="mt-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300"
-              >
-                Send Another Message
-              </button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleContactSubmit}
-              className="space-y-4"
-              noValidate
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    placeholder="Jane Doe"
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${theme.input}`}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    placeholder="jane@company.com"
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${theme.input}`}
-                  />
-                </div>
-              </div>
-
+          <form onSubmit={handleContactSubmit} className="space-y-4" noValidate>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
-                  Subject
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
+                >
+                  Your Name *
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
-                  value={formData.subject}
+                  value={formData.name}
                   onChange={(e) =>
-                    setFormData({ ...formData, subject: e.target.value })
+                    setFormData({ ...formData, name: e.target.value })
                   }
-                  placeholder="Senior Frontend Role / Project Inquiry"
+                  placeholder="Jane Doe"
                   className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${theme.input}`}
                 />
               </div>
-
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
-                  Message *
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
+                >
+                  Email Address *
                 </label>
-                <textarea
-                  rows={4}
-                  value={formData.message}
+                <input
+                  id="contact-email"
+                  type="email"
+                  value={formData.email}
                   onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
+                    setFormData({ ...formData, email: e.target.value })
                   }
-                  placeholder="Tell me about your team, project, or opportunity..."
-                  className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors resize-none ${theme.input}`}
+                  placeholder="jane@company.com"
+                  className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${theme.input}`}
                 />
               </div>
+            </div>
 
-              {formError && (
-                <p
-                  role="alert"
-                  className="flex items-center gap-2 text-xs font-mono text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{formError}</span>
-                </p>
-              )}
+            <div>
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
+              >
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                value={formData.subject}
+                onChange={(e) =>
+                  setFormData({ ...formData, subject: e.target.value })
+                }
+                placeholder="Senior Frontend Role / Project Inquiry"
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${theme.input}`}
+              />
+            </div>
 
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
+              >
+                Message *
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                value={formData.message}
+                onChange={(e) =>
+                  setFormData({ ...formData, message: e.target.value })
+                }
+                placeholder="Tell me about your team, project, or opportunity..."
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors resize-none ${theme.input}`}
+              />
+            </div>
+
+            {formError && (
+              <p
+                role="alert"
+                className="flex items-center gap-2 text-xs font-mono text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{formError}</span>
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-sky-500/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 active:scale-[0.98] transition-all shadow-lg shadow-sky-500/20"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
+                <Send className="w-4 h-4" />
+                Send Email
               </button>
-            </form>
-          )}
+
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border transition-colors ${theme.subtleBg} hover:border-sky-400/50`}
+              >
+                <Mail className="w-4 h-4 text-emerald-400" />
+                Compose in Gmail
+              </a>
+            </div>
+          </form>
         </Reveal>
       </div>
     </section>
   );
 }
+
 export default ContactSection;
