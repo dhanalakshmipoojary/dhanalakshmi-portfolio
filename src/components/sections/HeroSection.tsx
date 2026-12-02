@@ -1,4 +1,4 @@
-import { Mail, Download, FolderKanban, MapPin, Phone } from "lucide-react";
+import { Mail, Download, FolderKanban, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
 import { profileData } from "../../data";
 import type { HeroSectionProps } from "../../types/portfolio";
