@@ -1,75 +1,95 @@
-# React + TypeScript + Vite
+Dhanalakshmi Poojary — Senior Frontend Engineer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive developer portfolio built with React, TypeScript, and Tailwind CSS, showcasing 6.7+ years of frontend engineering experience across enterprise mobility portals, real-time integrations, design systems, and end-to-end automated testing.
 
-Currently, two official plugins are available:
+✨ Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Modular React + TypeScript Architecture: Clean separation of concerns across components/, hooks/, data/, and types/.
 
-## React Compiler
+Interactive Project Case Studies: Filterable showcase (Enterprise Portals & Performance & Design Systems) with browser-framed previews and accessible technical deep-dive modals (Escape key & focus management).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Dark & Light Theme Support: Persistent color theme toggle backed by memoized Tailwind theme tokens (useTheme).
 
-## Expanding the ESLint configuration
+60fps Custom Animations & Micro-Interactions:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Scroll-spy navigation & reading progress bar (useActiveSection)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+IntersectionObserver scroll-reveal sections (useScrollReveal)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+GPU-accelerated desktop cursor spotlight & trailing ring (useMousePointer)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Direct Contact & Resume Delivery:
 
-```
+Validated contact form with direct background email delivery via FormSubmit + one-click Compose in Gmail fallback
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+One-click email copy with toast feedback
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Direct PDF resume download (Dhanalakshmi_6+_Resume.pdf)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+🛠️ Tech Stack
 
-```
+Core: React 18+, TypeScript, Vite
+
+Styling: Tailwind CSS, Lucide React Icons
+
+State & Hooks: Custom React Hooks (useTheme, useActiveSection, useScrollReveal, useMousePointer)
+
+Deployment: Vercel (CI/CD via GitHub main branch)
+
+📂 Project Structure
+
+dhanalakshmi-portfolio/
+├── public/
+│   ├── images/                # Static profile & branding assets
+│   ├── resume/                # Downloadable PDF resume
+│   └── screenshots/           # Project UI screenshots
+├── src/
+│   ├── assets/                # Brand SVGs & bundled images
+│   ├── components/
+│   │   ├── layout/            # Navbar, Footer
+│   │   ├── sections/          # Hero, About, Skills, Projects, Experience, Contact
+│   │   └── ui/                # SelectedProject modal, Reveal, MousePointerEffect
+│   ├── data/                  # Structured profile, skills, projects & experience data
+│   ├── hooks/                 # Custom reusable React hooks
+│   ├── types/                 # Shared TypeScript interfaces
+│   ├── App.tsx                # Root application layout
+│   ├── main.tsx               # React DOM entry point
+│   └── index.css              # Tailwind CSS configuration & base styles
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+
+
+🚀 Getting Started Locally
+
+1. Clone the repository
+
+git clone https://github.com/dhanalakshmipoojary/dhanalakshmi-portfolio.git
+cd dhanalakshmi-portfolio
+
+
+2. Install dependencies
+
+npm install
+
+
+3. Start the development server
+
+npm run dev
+
+
+4. Build for production
+
+npm run build
+
+
+📬 Contact
+
+Email: dhanalakshmi6121998@gmail.com
+
+LinkedIn: linkedin.com/in/dhanalakshmi-poojary-6171551b2
+
+GitHub: github.com/dhanalakshmipoojary
+
+Location: Mangaluru, Karnataka, India

@@ -51,7 +51,7 @@ const ProjectScreenshot: React.FC<{
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover object-top block transition-transform duration-500 group-hover:scale-[1.02]"
+          className="w-full h-full object-fill object-top block transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
     </div>
