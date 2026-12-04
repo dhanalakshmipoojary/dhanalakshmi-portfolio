@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
       "WebSocket",
       "Firebase FCM",
     ],
-    imageUrl: "src/assets/adminPortal.png",
+    imageUrl: "images/adminPortal.png",
     browserLabel: "admin.gblack/live-trips",
   },
   {
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
       "Twilio",
       "Firebase FCM",
     ],
-    imageUrl: "src/assets/partnerPortal.png",
+    imageUrl: "images/partnerPortal.png",
     browserLabel: "partner.gblack/overview",
   },
   {
