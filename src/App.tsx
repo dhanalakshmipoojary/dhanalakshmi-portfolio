@@ -11,6 +11,7 @@ import AboutSection from "./components/sections/AboutSection";
 import ProjectsSection from "./components/sections/ProjectsSection";
 import ExperienceSection from "./components/sections/ExperienceSection";
 import ContactSection from "./components/sections/ContactSection";
+import ServiceSection from "./components/sections/ServicesSection";
 import Footer from "./components/layout/Footer";
 import SelectedProject from "./components/ui/SelectedProject";
 import MousePointerEffect from "./components/ui/MousePointerEffect";
@@ -24,8 +25,14 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [prefilledSubject, setPrefilledSubject] = useState<string>("");
 
   const { resumePdfPath } = profileData;
+
+  const handleSelectService = (serviceTitle: string) => {
+    setPrefilledSubject(`Inquiry: ${serviceTitle}`);
+    scrollToSection("contact");
+  };
 
   // Trigger transient toast notification
   const showToast = (msg: string) => {
@@ -121,11 +128,15 @@ export function App() {
         {/* 6. WORK EXPERIENCE (VERTICAL TIMELINE) */}
         <ExperienceSection theme={theme} />
 
-        {/* 7. CONTACT SECTION (SPLIT LAYOUT) */}
+        {/* 7. SERVICES / HOW I CAN HELP SECTION */}
+        <ServiceSection theme={theme} onSelectService={handleSelectService} />
+
+        {/* 8. CONTACT SECTION (SPLIT LAYOUT) */}
         <ContactSection
           theme={theme}
           showToast={showToast}
           handleDownloadResume={handleDownloadResume}
+          prefilledSubject={prefilledSubject}
         />
       </main>
 

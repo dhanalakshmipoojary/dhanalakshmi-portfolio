@@ -1,4 +1,11 @@
-import { Mail, Download, FolderKanban, MapPin } from "lucide-react";
+import {
+  Mail,
+  Download,
+  FolderKanban,
+  MapPin,
+  Send,
+  MessageSquare,
+} from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
 import { profileData } from "../../data";
 import type { HeroSectionProps } from "../../types/portfolio";
@@ -18,6 +25,7 @@ function HeroSection(props: HeroSectionProps) {
     githubUrl,
     linkedinUrl,
     profilePhotoPath,
+    whatsappNumber,
   } = profileData || {};
   const [profileImgError, setProfileImgError] = useState<boolean>(false);
 
@@ -45,7 +53,8 @@ function HeroSection(props: HeroSectionProps) {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
             <span className="text-emerald-400 font-medium">
-              6.7+ Years Experience • Open to Senior Frontend Roles
+              Available for Freelance &amp; Contract Projects • Open to Remote
+              Roles
             </span>
           </div>
 
@@ -96,22 +105,42 @@ function HeroSection(props: HeroSectionProps) {
           {/* Primary & Secondary CTAs + Social Links */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <button
-              onClick={() => scrollToSection("projects")}
+              onClick={() => scrollToSection("contact")}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-sky-400 text-zinc-950 hover:bg-sky-300 active:scale-[0.98] transition-all shadow-lg shadow-sky-500/20"
             >
-              <FolderKanban className="w-4 h-4" />
+              <Send className="w-4 h-4" />
+              Hire Me / Start a Project
+            </button>
+
+            <button
+              onClick={() => scrollToSection("projects")}
+              className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border active:scale-[0.98] transition-all ${theme.card}`}
+            >
+              <FolderKanban className="w-4 h-4 text-sky-400" />
               View Projects
             </button>
 
             <button
               onClick={handleDownloadResume}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border active:scale-[0.98] transition-all ${theme.card}`}
+              className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border active:scale-[0.98] transition-all ${theme.card}`}
             >
               <Download className="w-4 h-4 text-emerald-400" />
-              Download Resume
+              Resume
             </button>
 
             <div className="flex items-center gap-2">
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                  "Hi Dhanalakshmi, I visited your portfolio and would like to discuss a project/role.",
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+                className={`p-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:border-emerald-400/50 ${theme.cardStatic}`}
+              >
+                <MessageSquare className="w-5 h-5 text-emerald-400" />
+              </a>
               <a
                 href={githubUrl}
                 target="_blank"
