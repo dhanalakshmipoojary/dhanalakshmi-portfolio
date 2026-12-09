@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Mail,
   Download,
@@ -12,16 +12,18 @@ import {
   Phone,
   Loader2,
   AlertCircle,
+  MessageSquare,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../../assets/BrandIcons";
 import { profileData } from "../../data/index";
 import type { ContactSectionProps } from "../../types/portfolio";
 import Reveal from "../ui/Reveal";
 
- function ContactSection({
+function ContactSection({
   theme,
   showToast,
   handleDownloadResume,
+  prefilledSubject,
 }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [formData, setFormData] = useState({
@@ -40,7 +42,15 @@ import Reveal from "../ui/Reveal";
     locationText,
     linkedinUrl,
     githubUrl,
+    whatsappNumber,
   } = profileData || {};
+
+  // Automatically fill the Subject input when user clicks "Discuss this service"
+  useEffect(() => {
+    if (prefilledSubject) {
+      setFormData((prev) => ({ ...prev, subject: prefilledSubject }));
+    }
+  }, [prefilledSubject]);
 
   // Copy email address to clipboard
   const handleCopyEmail = () => {
@@ -91,23 +101,23 @@ import Reveal from "../ui/Reveal";
               `Portfolio Inquiry from ${trimmedName}`,
             message: trimmedMessage,
           }),
-        }
+        },
       );
 
       const data = await response.json();
       if (!response.ok || data.success === "false") {
         throw new Error(
-          data.message || "Could not send email. Please try again."
+          data.message || "Could not send email. Please try again.",
         );
       }
 
       setFormSubmitted(true);
-      showToast("Email sent directly to Dhanalakshmi!");
+      showToast("Message sent directly to Dhanalakshmi!");
     } catch (err) {
       setFormError(
         err instanceof Error
           ? err.message
-          : "Failed to send email. You can also click 'Compose in Gmail' below."
+          : "Could not send your message right now. Please use WhatsApp or Gmail below.",
       );
     } finally {
       setIsSubmitting(false);
@@ -115,13 +125,13 @@ import Reveal from "../ui/Reveal";
   };
 
   // Pre-filled Gmail web compose fallback URL
-  const gmailSubject =
-    formData.subject.trim() ||
-    `Portfolio Inquiry from ${formData.name.trim() || "Visitor"}`;
-  const gmailBody = `Hi Dhanalakshmi,\n\n${formData.message.trim()}\n\n---\nFrom: ${formData.name.trim()}\nReply-to: ${formData.email.trim()}`;
-  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    emailAddress
-  )}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
+  // const gmailSubject =
+  //   formData.subject.trim() ||
+  //   `Portfolio Inquiry from ${formData.name.trim() || "Visitor"}`;
+  // const gmailBody = `Hi Dhanalakshmi,\n\n${formData.message.trim()}\n\n---\nFrom: ${formData.name.trim()}\nReply-to: ${formData.email.trim()}`;
+  // const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  //   emailAddress,
+  // )}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
 
   return (
     <section
@@ -131,7 +141,7 @@ import Reveal from "../ui/Reveal";
       <Reveal>
         <div className="mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-sky-400">
-            05 // Get In Touch
+            06 // Get In Touch
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
             Let’s Build Something Scalable Together
@@ -145,10 +155,61 @@ import Reveal from "../ui/Reveal";
           <p
             className={`text-sm sm:text-base leading-relaxed ${theme.mutedText}`}
           >
-            I’m currently open to Senior Frontend Engineer and Full-Stack
-            React/TypeScript opportunities. Whether you have a role in mind or
-            want to discuss frontend architecture, feel free to reach out.
+            Available immediately for{" "}
+            <strong className="text-emerald-400 font-medium">
+              freelance projects, contract engagements, and full-time Senior
+              Frontend roles
+            </strong>
+            . Reach out directly via the form, WhatsApp, or email—I respond
+            within a few hours.
           </p>
+
+          {/* Direct WhatsApp & Gmail Quick-Action Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                "Hi Dhanalakshmi, I'd like to discuss a freelance project / frontend role.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 hover:border-emerald-400 flex items-center justify-between transition-all group"
+            >
+              <div className="flex items-center gap-2.5">
+                <MessageSquare className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div>
+                  <div className="text-xs font-bold text-emerald-300">
+                    WhatsApp Chat
+                  </div>
+                  <div className="text-[11px] font-mono text-zinc-400">
+                    Instant reply
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                emailAddress,
+              )}&su=${encodeURIComponent("Frontend Project / Role Inquiry")}`}
+              target="_blank"
+              rel="noreferrer"
+              className="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-500/35 hover:border-sky-400 flex items-center justify-between transition-all group"
+            >
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-5 h-5 text-sky-400 shrink-0" />
+                <div>
+                  <div className="text-xs font-bold text-sky-300">
+                    Open in Gmail
+                  </div>
+                  <div className="text-[11px] font-mono text-zinc-400">
+                    Direct email
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
 
           {/* Email Copy Card */}
           <div
@@ -166,7 +227,6 @@ import Reveal from "../ui/Reveal";
               </div>
             </div>
             <button
-              type="button"
               onClick={handleCopyEmail}
               className={`ml-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors shrink-0 ${
                 copiedEmail
@@ -252,7 +312,6 @@ import Reveal from "../ui/Reveal";
 
           {/* Resume Download Card */}
           <button
-            type="button"
             onClick={handleDownloadResume}
             className="w-full p-4 rounded-2xl bg-gradient-to-r from-sky-400/15 to-emerald-400/15 border border-sky-400/30 hover:border-sky-400 flex items-center justify-between transition-all group"
           >
@@ -283,15 +342,13 @@ import Reveal from "../ui/Reveal";
               <div className="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold">Email Sent Successfully!</h3>
+              <h3 className="text-xl font-bold">Message Received!</h3>
               <p className={`text-sm max-w-md mx-auto ${theme.mutedText}`}>
                 Thank you for reaching out,{" "}
-                <span className="font-semibold">{formData.name}</span>. Your
-                message has been delivered to my inbox, and I’ll get back to
-                you promptly.
+                <span className="font-semibold">{formData.name}</span>. I’ll
+                review your message and get back to you promptly.
               </p>
               <button
-                type="button"
                 onClick={() => {
                   setFormSubmitted(false);
                   setFormData({
@@ -301,7 +358,7 @@ import Reveal from "../ui/Reveal";
                     message: "",
                   });
                 }}
-                className="mt-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 transition-colors"
+                className="mt-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300"
               >
                 Send Another Message
               </button>
@@ -314,14 +371,10 @@ import Reveal from "../ui/Reveal";
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
-                  >
+                  <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
                     Your Name *
                   </label>
                   <input
-                    id="contact-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) =>
@@ -332,14 +385,10 @@ import Reveal from "../ui/Reveal";
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
-                  >
+                  <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
                     Email Address *
                   </label>
                   <input
-                    id="contact-email"
                     type="email"
                     value={formData.email}
                     onChange={(e) =>
@@ -352,14 +401,10 @@ import Reveal from "../ui/Reveal";
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
-                >
+                <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
                   Subject
                 </label>
                 <input
-                  id="contact-subject"
                   type="text"
                   value={formData.subject}
                   onChange={(e) =>
@@ -371,14 +416,10 @@ import Reveal from "../ui/Reveal";
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400"
-                >
+                <label className="block text-xs font-mono uppercase tracking-wider mb-1.5 text-zinc-400">
                   Message *
                 </label>
                 <textarea
-                  id="contact-message"
                   rows={4}
                   value={formData.message}
                   onChange={(e) =>
@@ -399,35 +440,23 @@ import Reveal from "../ui/Reveal";
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] transition-all shadow-lg shadow-sky-500/20"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Sending Email...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      Send Message
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={gmailComposeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border transition-colors ${theme.subtleBg} hover:border-sky-400/50`}
-                >
-                  <Mail className="w-4 h-4 text-emerald-400" />
-                  Compose in Gmail
-                </a>
-              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-sky-400 text-zinc-950 hover:bg-sky-300 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-sky-500/20"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send Message
+                  </>
+                )}
+              </button>
             </form>
           )}
         </Reveal>

@@ -105,6 +105,7 @@ export interface ContactSectionProps {
   theme: ThemeTokens;
   showToast: (msg: string) => void;
   handleDownloadResume: () => void;
+  prefilledSubject?: string;
 }
 
 export interface ProjectsSectionProps {
@@ -123,4 +124,9 @@ export interface SelectedProjectProps {
 export interface SkillSectionProps {
   theme: ThemeTokens;
   darkMode: boolean;
+}
+
+export interface ServiceSectionProps {
+  theme: ThemeTokens;
+  onSelectService: (serviceTitle: string) => void;
 }

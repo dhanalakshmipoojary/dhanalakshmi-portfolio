@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 
-const DEFAULT_SECTIONS = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+const DEFAULT_SECTIONS = ['home', 'about', 'skills', 'projects', 'experience', 'services', 'contact'];
 
 export function useActiveSection(
   sectionIds: string[] = DEFAULT_SECTIONS,
